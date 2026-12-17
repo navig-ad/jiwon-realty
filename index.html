@@ -24,7 +24,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,7 @@
       <a href="#ceo">대표 소개</a>
       <a href="#listing">매물 안내</a>
       <a href="#service">상담 분야</a>
+      <a href="#fee">중개보수</a>
       <a href="#safe">안심 계약</a>
       <a href="#location">오시는 길</a>
     </nav>
@@ -113,11 +114,12 @@
 <!-- ===== 핵심 숫자 ===== -->
 <section class="facts" aria-label="핵심 정보">
   <div class="wrap facts-in">
-    <div><strong>20년 경력</strong><span>안산 부동산 현장 노하우</span></div>
+    <div><strong>2007년</strong><span>상록수역 앞 개업, 같은 자리</span></div>
+    <div><strong><span class="cnt" data-to="20">20</span>년 경력</strong><span>대표 공인중개사 직접 상담</span></div>
     <div><strong>부지회장</strong><span>한국공인중개사협회 상록구지회</span></div>
-    <div><strong>신축빌라</strong><span>3룸 · 복층 테라스 매매 전문</span></div>
-    <div><strong>도보 3분</strong><span>상록수역 2번 출구</span></div>
+    <div><strong>도보 <span class="cnt" data-to="3">3</span>분</strong><span>상록수역 2번 출구</span></div>
   </div>
+  <p class="wrap facts-note">2026년 12월 기준 · 중개사무소 등록번호 가3690-공1263</p>
 </section>
 
 <!-- ===== 사무소 소개 ===== -->
@@ -179,14 +181,14 @@
       <h2>지금 거래할 수 있는 매물은<br>전화로 정확하게 안내합니다.</h2>
       <p class="sec-lead">매물은 계약이 되면 바로 바뀝니다. 이미 거래가 끝난 집을 보고 연락하시는 일이 없도록, 이 홈페이지에는 개별 매물과 가격을 올리지 않습니다. 원하시는 조건을 말씀해 주시면 그날 기준으로 거래 가능한 집만 골라 안내해 드립니다.</p>
     </div>
-    <div class="listing-card reveal">
-      <p class="lc-title">상담 때 알려 주시면 좋아요</p>
-      <ul>
-        <li>매매 / 전세 / 월세</li>
-        <li>예산과 실입주 가능 금액</li>
-        <li>원하는 동네와 방 개수</li>
-        <li>입주 희망 시기</li>
-      </ul>
+    <div class="listing-card picker reveal" aria-label="상담 조건 고르기">
+      <p class="lc-title">조건을 고르고 전화 주세요</p>
+      <p class="lc-sub">고른 내용을 그대로 말씀하시면 상담이 빨라집니다.</p>
+      <div class="pk-group" data-key="deal"><span>거래</span><button type="button">매매</button><button type="button">전세</button><button type="button">월세</button></div>
+      <div class="pk-group" data-key="type"><span>집</span><button type="button">원룸·투룸</button><button type="button">쓰리룸</button><button type="button">복층·테라스</button><button type="button">건물</button></div>
+      <div class="pk-group" data-key="area"><span>지역</span><button type="button">일동</button><button type="button">본오동</button><button type="button">이동</button><button type="button">사동</button><button type="button">부곡동</button></div>
+      <div class="pk-group" data-key="when"><span>입주</span><button type="button">바로</button><button type="button">1~3개월</button><button type="button">3개월 이후</button></div>
+      <p class="pk-out" aria-live="polite">위에서 조건을 골라 주세요.</p>
       <a class="btn btn-orange" href="tel:0314172121">전화 상담 031-417-2121</a>
     </div>
   </div>
@@ -221,8 +223,41 @@
     </div>
     <div class="areas">
       <span class="areas-label">주요 상담 지역</span>
-      <ul><li>상록구 일동</li><li>본오동</li><li>이동</li><li>사동</li><li>부곡동</li></ul>
+      <ul><li># 상록구 일동</li><li># 본오동</li><li># 이동</li><li># 사동</li><li># 부곡동</li><li># 상록수역 생활권</li></ul>
     </div>
+  </div>
+</section>
+
+<!-- ===== 중개보수 계산기 (공인중개사법 시행규칙 별표1, 경기도 주택 중개보수 조례) ===== -->
+<section class="sec fee" id="fee">
+  <div class="wrap fee-in">
+    <div>
+      <p class="eyebrow">FEE</p>
+      <h2>중개보수,<br>계약 전에 미리 계산해 보세요.</h2>
+      <p class="sec-lead">주택 중개보수는 법으로 정한 상한요율 안에서 손님과 협의해 정합니다. 금액을 넣으면 경기도 주택 기준 상한액을 바로 보여 드립니다.</p>
+      <ul class="fee-notes">
+        <li>월세는 보증금 + (월세 × 100)으로 계산하고, 5천만 원 미만이면 × 70으로 다시 계산합니다.</li>
+        <li>부가가치세는 별도입니다.</li>
+        <li>오피스텔, 상가, 토지는 기준이 달라 전화로 안내해 드립니다.</li>
+      </ul>
+      <p class="fee-src">근거: 공인중개사법 시행규칙 제20조·별표1, 경기도 주택 중개보수 등에 관한 조례 · <a href="https://gris.gg.go.kr/reb/selectRebRateView.do" target="_blank" rel="noopener">경기부동산포털 요율표</a></p>
+    </div>
+    <form class="calc reveal" onsubmit="return false" aria-label="주택 중개보수 계산기">
+      <div class="calc-tabs" role="tablist">
+        <button type="button" class="on" data-deal="sale" role="tab" aria-selected="true">매매</button>
+        <button type="button" data-deal="jeonse" role="tab" aria-selected="false">전세</button>
+        <button type="button" data-deal="rent" role="tab" aria-selected="false">월세</button>
+      </div>
+      <label class="calc-f" data-for="amt"><span class="calc-l">거래금액</span><span class="calc-i"><input type="text" inputmode="numeric" id="c-amt" placeholder="예: 25000" autocomplete="off"><em>만 원</em></span></label>
+      <label class="calc-f" data-for="dep" hidden><span class="calc-l">보증금</span><span class="calc-i"><input type="text" inputmode="numeric" id="c-dep" placeholder="예: 1000" autocomplete="off"><em>만 원</em></span></label>
+      <label class="calc-f" data-for="mon" hidden><span class="calc-l">월세</span><span class="calc-i"><input type="text" inputmode="numeric" id="c-mon" placeholder="예: 50" autocomplete="off"><em>만 원</em></span></label>
+      <div class="calc-res" aria-live="polite">
+        <p class="cr-label">상한 중개보수 (부가세 별도)</p>
+        <p class="cr-val"><b id="c-fee">0</b>원</p>
+        <p class="cr-detail" id="c-detail">금액을 입력해 주세요.</p>
+      </div>
+      <p class="calc-foot">이 금액은 최대치이며 실제 보수는 상한 안에서 협의합니다.</p>
+    </form>
   </div>
 </section>
 
@@ -246,15 +281,20 @@
     <div>
       <p class="eyebrow eyebrow-light">SAFE DEAL</p>
       <h2>계약 전에 함께 확인합니다</h2>
-      <p class="sec-lead light">집은 한 번의 계약으로 몇 년을 좌우합니다. 도장을 찍기 전에 아래 항목을 손님과 같이 서류로 확인합니다.</p>
+      <p class="sec-lead light">집은 한 번의 계약으로 몇 년을 좌우합니다. 도장을 찍기 전에 아래 항목을 손님과 같이 서류로 확인합니다. 하나씩 눌러 직접 점검해 보세요.</p>
     </div>
-    <ul class="checks">
-      <li>등기사항증명서로 소유자와 근저당 등 권리관계 확인</li>
-      <li>건축물대장으로 용도와 위반건축물 여부 확인</li>
-      <li>전세라면 보증보험 가입 가능 여부 미리 점검</li>
-      <li>잔금일, 전입신고, 확정일자 일정 안내</li>
-      <li>중개보수는 법정 요율 안에서 계약 전에 미리 안내</li>
-    </ul>
+    <div class="checks-box">
+      <div class="ck-head"><span>내 계약 점검표</span><b><i id="ck-n">0</i> / 5 확인</b></div>
+      <div class="ck-bar"><span id="ck-bar"></span></div>
+      <ul class="checks">
+        <li><label><input type="checkbox"><span>등기사항증명서로 소유자와 근저당 등 권리관계 확인</span></label></li>
+        <li><label><input type="checkbox"><span>건축물대장으로 용도와 위반건축물 여부 확인</span></label></li>
+        <li><label><input type="checkbox"><span>전세라면 보증보험 가입 가능 여부 미리 점검</span></label></li>
+        <li><label><input type="checkbox"><span>잔금일, 전입신고, 확정일자 일정 확인</span></label></li>
+        <li><label><input type="checkbox"><span>중개보수를 법정 상한 안에서 계약 전에 확인</span></label></li>
+      </ul>
+      <p class="ck-done" id="ck-done" hidden>다섯 가지를 모두 확인하셨습니다. 계약 당일에도 서류 원본으로 한 번 더 함께 봅니다.</p>
+    </div>
   </div>
 </section>
 
@@ -300,7 +340,7 @@
     <p class="foot-brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#ef8a2b"/><path d="M20 9 8 19h3.5v12h17V19H32L20 9Z" fill="#fff"/><path d="M17 31v-7h6v7" fill="#ef8a2b"/></svg><b>지원공인중개사사무소</b></p>
     <dl class="biz">
       <div><dt>상호</dt><dd>지원공인중개사사무소</dd></div>
-      <div><dt>대표 공인중개사</dt><dd>김함중</dd></div>
+      <div><dt>개업공인중개사(대표)</dt><dd>김함중</dd></div>
       <div><dt>중개사무소 등록번호</dt><dd>가3690-공1263</dd></div>
       <div><dt>사업자등록번호</dt><dd>134-24-81597</dd></div>
       <div><dt>소재지</dt><dd>경기도 안산시 상록구 석삼말로 21-1, 1층</dd></div>
@@ -313,12 +353,20 @@
   </div>
 </footer>
 
+<!-- ===== 빠른 메뉴 (PC) ===== -->
+<nav class="quick" aria-label="빠른 메뉴">
+  <a href="tel:0314172121" class="q-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>전화</a>
+  <a href="#fee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 2v4h10V4H7Zm1 7v2h2v-2H8Zm3 0v2h2v-2h-2Zm3 0v2h2v-2h-2Zm-6 4v2h2v-2H8Zm3 0v2h2v-2h-2Zm3 0v2h2v-2h-2Z"/></svg>보수 계산</a>
+  <a href="https://map.naver.com/p/entry/place/1872176353" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>길찾기</a>
+  <a href="#top" class="q-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 5 12l1.4 1.4 4.6-4.6V20h2V8.8l4.6 4.6L19 12z"/></svg>위로</a>
+</nav>
+
 <!-- ===== 모바일 하단 바 ===== -->
 <div class="callbar">
   <a href="tel:0314172121" class="cb-call">전화 상담</a>
   <a href="https://map.naver.com/p/entry/place/1872176353" target="_blank" rel="noopener" class="cb-map">길찾기</a>
 </div>
 
-<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
