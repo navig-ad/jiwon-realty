@@ -1,97 +1,87 @@
-/* 지원공인중개사사무소 | NAVIG */
+/* 지원공인중개사사무소 | NAVIG | v1.5 */
 (function(){
-  var nav=document.querySelector('.nav');
-  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var TEL='031-417-2121';
+
+  // 상단 메뉴
+  var nav=$('.nav'),btn=$('.menu-btn'),menu=$('.menu');
+  btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','메뉴 열기')}});
+
+  // 스크롤: 메뉴 선, 현재 메뉴, PC 전화 버튼
+  var links=$$('.menu a'),secs=links.map(function(a){return $(a.getAttribute('href'))});
+  var hero=$('.hero'),fc=$('.float-call'),closeSec=$('.close');
+  function onScroll(){
+    var y=window.scrollY;nav.classList.toggle('scrolled',y>8);
+    var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<160)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    var past=hero.getBoundingClientRect().bottom<0,atClose=closeSec.getBoundingClientRect().top<window.innerHeight*.8;
+    fc.classList.toggle('show',past&&!atClose);
+  }
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  // 모바일 메뉴
-  var btn=document.querySelector('.menu-btn'),menu=document.querySelector('.menu');
-  if(btn){
-    btn.addEventListener('click',function(){
-      var open=menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+  // 지원이: 누르면 한마디, 전화 버튼에 손을 올리면 깡충
+  var jw=$('.jiwoni'),bubble=$('.bubble');
+  var lines=['안녕하세요, 지원이예요!','매물은 전화로 안내해 드려요. '+TEL,'중개보수가 궁금하면 아래 계산기를 써 보세요.','상록수역 2번 출구에서 3분이면 와요.'],li=0,bt;
+  function say(t){bubble.textContent=t;bubble.classList.add('show');jw.classList.add('hop');clearTimeout(bt);bt=setTimeout(function(){bubble.classList.remove('show');jw.classList.remove('hop')},2600)}
+  jw.addEventListener('click',function(){say(lines[li%lines.length]);li++});
+  $$('.hero [data-call]').forEach(function(a){a.addEventListener('mouseenter',function(){jw.classList.add('hop')});a.addEventListener('mouseleave',function(){jw.classList.remove('hop')})});
+
+  // PC(마우스)에서는 전화 대신 번호 안내 창
+  var dlg=$('#call-dlg'),fine=window.matchMedia('(hover:hover) and (pointer:fine)');
+  $$('[data-call]').forEach(function(a){a.addEventListener('click',function(e){
+    if(!fine.matches||!dlg||!dlg.showModal)return;
+    e.preventDefault();$('#cd-msg').textContent='';dlg.showModal();$('#cd-copy').focus();
+  })});
+  if(dlg){
+    $('#cd-close').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+    $('#cd-copy').addEventListener('click',function(){
+      var done=function(){$('#cd-msg').textContent='번호를 복사했습니다.'};
+      if(navigator.clipboard)navigator.clipboard.writeText(TEL).then(done,function(){$('#cd-msg').textContent=TEL});else $('#cd-msg').textContent=TEL;
     });
-    menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
   }
 
-  // 스크롤 등장
-  var els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-    els.forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-  }else{els.forEach(function(el){el.classList.add('in')})}
-
-  // 유튜브: 누를 때만 불러오기
-  document.querySelectorAll('.yt').forEach(function(box){
-    var b=box.querySelector('.yt-btn');
-    b.addEventListener('click',function(){
-      var f=document.createElement('iframe');
-      f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.id+'?autoplay=1&rel=0';
-      f.title='영상';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
-      box.innerHTML='';box.appendChild(f);
-    });
-  });
-
-
-  // v1.4 숫자 카운트업 (젠스타메이트 TRACK RECORDS 참고)
-  var cnts=document.querySelectorAll('.cnt');
-  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
-      var el=e.target,to=+el.dataset.to,from=to>1000?to-19:0,t0=null;
-      function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1100);k=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(step)}
-      requestAnimationFrame(step)})},{threshold:.6});
-    cnts.forEach(function(c){cio.observe(c)});
+  // 조건 고르기
+  var pk=$('.picker');
+  if(pk){var out=$('.pk-out',pk),cta=$('.pk-cta',pk),sel={};
+    function render(){var p=[];['area','type','deal'].forEach(function(k){if(sel[k])p.push(sel[k])});if(sel.when)p.push('입주 '+sel.when);
+      var t=p.join(', ');out.textContent=t?'"'+t+' 조건으로 상담 원해요"':'고른 조건이 여기에 모입니다.';out.classList.toggle('empty',!t);
+      out.classList.remove('pop');void out.offsetWidth;if(t)out.classList.add('pop');cta.textContent=t?'이 조건으로 전화하기':'전화로 상담하기'}
+    $$('.pk-group',pk).forEach(function(g){$$('button',g).forEach(function(b){b.setAttribute('aria-pressed','false')});
+      g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var on=b.classList.contains('on');
+        $$('button',g).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+        if(!on){b.classList.add('on');b.setAttribute('aria-pressed','true');sel[g.dataset.key]=b.textContent}else delete sel[g.dataset.key];render()})});
   }
 
-  // v1.4 조건 고르기 (집토스 '문의 남기기' 참고)
-  var pk=document.querySelector('.picker');
-  if(pk){var out=pk.querySelector('.pk-out'),sel={};
-    function render(){var order=['area','type','deal','when'],parts=[];
-      if(sel.area)parts.push(sel.area);if(sel.type)parts.push(sel.type);if(sel.deal)parts.push(sel.deal);
-      if(sel.when)parts.push('입주 '+sel.when);var txt=parts.join(' · ');
-      out.textContent=txt?'"'+txt+' 조건으로 상담 원해요"':'위에서 조건을 골라 주세요.';out.classList.toggle('empty',!txt)}
-    pk.querySelectorAll('.pk-group').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-      var on=b.classList.contains('on');g.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
-      if(!on){b.classList.add('on');b.setAttribute('aria-pressed','true');sel[g.dataset.key]=b.textContent}else{delete sel[g.dataset.key]}render()})});
-    render()}
-
-  // v1.4 중개보수 계산기 (경기도 주택 상한요율, 공인중개사법 시행규칙 별표1)
-  var calc=document.querySelector('.calc');
-  if(calc){var deal='sale';
+  // 중개보수 계산기 (경기도 주택 상한요율, 공인중개사법 시행규칙 별표1). 요율이 바뀌면 이 두 표만 고친다.
+  var calc=$('.calc');
+  if(calc){var deal='sale',callBtn=$('.calc-call',calc);
     var SALE=[[5000,.006,25],[20000,.005,80],[90000,.004,0],[120000,.005,0],[150000,.006,0],[Infinity,.007,0]];
     var LEASE=[[5000,.005,20],[10000,.004,30],[60000,.003,0],[120000,.004,0],[150000,.005,0],[Infinity,.006,0]];
-    function num(id){var v=(document.getElementById(id).value||'').replace(/[^0-9.]/g,'');return v?parseFloat(v):0}
+    function num(id){var v=($('#'+id).value||'').replace(/[^0-9]/g,'');return v?+v:0}
     function man(v){if(v>=10000){var e=Math.floor(v/10000),r=Math.round(v%10000);return e+'억'+(r?' '+r.toLocaleString()+'만':'')+' 원'}return Math.round(v).toLocaleString()+'만 원'}
     function run(){var amt,how='';
-      if(deal==='rent'){var d=num('c-dep'),m=num('c-mon');amt=d+m*100;how='보증금 '+man(d)+' + 월세 '+man(m)+' × 100';
-        if(amt<5000){amt=d+m*70;how='보증금 '+man(d)+' + 월세 '+man(m)+' × 70 (5천만 원 미만)'}}
-      else{amt=num('c-amt')}
-      var fee=document.getElementById('c-fee'),det=document.getElementById('c-detail');
-      if(!amt){fee.textContent='0';det.textContent='금액을 입력해 주세요.';return}
-      var tb=deal==='sale'?SALE:LEASE,row=tb.find(function(r){return amt<r[0]});
-      var won=amt*10000*row[1],cap=row[2]*10000,capped=cap&&won>cap;if(capped)won=cap;won=Math.floor(won);
-      fee.textContent=won.toLocaleString();
-      det.textContent='거래금액 '+man(amt)+(how?' ('+how+')':'')+' · 상한요율 '+(row[1]*100).toFixed(1)+'%'+(row[2]?' · 한도 '+row[2]+'만 원'+(capped?' 적용':''):'')}
-    calc.querySelectorAll('.calc-tabs button').forEach(function(b){b.addEventListener('click',function(){deal=b.dataset.deal;
-      calc.querySelectorAll('.calc-tabs button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
-      calc.querySelector('[data-for=amt]').hidden=deal==='rent';calc.querySelector('[data-for=dep]').hidden=deal!=='rent';calc.querySelector('[data-for=mon]').hidden=deal!=='rent';
-      calc.querySelector('[data-for=amt] .calc-l').textContent=deal==='jeonse'?'전세 보증금':'거래금액';run()})});
-    calc.querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){var raw=i.value.replace(/[^0-9]/g,'');i.value=raw?(+raw).toLocaleString():'';run()})});
+      if(deal==='rent'){var d=num('c-dep'),m=num('c-mon');amt=d+m*100;how='보증금 + 월세 × 100';if(amt<5000){amt=d+m*70;how='보증금 + 월세 × 70'}if(!m&&!d)amt=0}
+      else amt=num('c-amt');
+      var fee=$('#c-fee'),det=$('#c-detail');
+      if(!amt){fee.textContent='0';det.textContent='금액을 넣으면 바로 계산됩니다.';callBtn.hidden=true;return}
+      var row=(deal==='sale'?SALE:LEASE).find(function(r){return amt<r[0]});
+      var won=amt*10000*row[1],cap=row[2]*10000,capped=cap&&won>cap;if(capped)won=cap;
+      fee.textContent=Math.floor(won).toLocaleString();
+      det.textContent='거래금액 '+man(amt)+(how?' ('+how+')':'')+', 상한요율 '+(row[1]*100).toFixed(1)+'%'+(row[2]?', 한도 '+row[2]+'만 원'+(capped?' 적용':''):'');
+      callBtn.hidden=false}
+    $$('.calc-tabs button',calc).forEach(function(b){b.addEventListener('click',function(){deal=b.dataset.deal;
+      $$('.calc-tabs button',calc).forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+      $('[data-for=amt]',calc).hidden=deal==='rent';$('[data-for=dep]',calc).hidden=deal!=='rent';$('[data-for=mon]',calc).hidden=deal!=='rent';
+      $('[data-for=amt] .calc-l',calc).textContent=deal==='jeonse'?'전세 보증금':'거래금액';run()})});
+    $$('input',calc).forEach(function(i){i.addEventListener('input',function(){var raw=i.value.replace(/[^0-9]/g,'');i.value=raw?(+raw).toLocaleString():'';run()})});
   }
 
-  // v1.4 안심 계약 점검표 (집토스 보증금 안전진단 참고)
-  var ck=document.querySelectorAll('.checks-box input');
-  if(ck.length){var upd=function(){var n=[].filter.call(ck,function(c){return c.checked}).length;
-    document.getElementById('ck-n').textContent=n;document.getElementById('ck-bar').style.width=(n/ck.length*100)+'%';document.getElementById('ck-done').hidden=n!==ck.length};
-    ck.forEach(function(c){c.addEventListener('change',upd)})}
+  // 계약 점검표
+  var ck=$$('.checks input');
+  if(ck.length){ck.forEach(function(c){c.addEventListener('change',function(){var n=ck.filter(function(x){return x.checked}).length;
+    $('#ck-n').textContent=n;$('#ck-bar').style.width=(n/ck.length*100)+'%';$('#ck-done').hidden=n!==ck.length})})}
 
-  // v1.4 빠른 메뉴 + 현재 메뉴 표시 (알스퀘어 상담 신청·위로 버튼 참고)
-  var quick=document.querySelector('.quick');
-  var links=[].slice.call(document.querySelectorAll('.menu a[href^="#"]'));
-  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  window.addEventListener('scroll',function(){var y=window.scrollY;if(quick)quick.classList.toggle('show',y>500);
-    var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<140)cur=i});
-    links.forEach(function(a,i){a.classList.toggle('on',i===cur)})},{passive:true});
-
-  var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
+  var y=$('#yr');if(y)y.textContent=new Date().getFullYear();
 })();
