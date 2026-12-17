@@ -64,17 +64,26 @@ ul,ol{list-style:none}
 .chips li::before{content:"✓";color:var(--green);font-weight:800;margin-right:6px}
 
 .hero-art{position:relative;height:540px}
-.ph{position:absolute;z-index:1;border-radius:18px;overflow:hidden;background:#fff;border:6px solid #fff;box-shadow:0 24px 50px -24px rgba(60,40,20,.45)}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph-a{width:76%;aspect-ratio:524/288;top:21%;right:0;transform:rotate(2deg)}
-.ph-b{width:56%;aspect-ratio:4/3;top:55%;left:0;transform:rotate(-3deg);z-index:2}
-.ph-c{width:44%;aspect-ratio:1/1;top:57%;right:4%;transform:rotate(3deg);z-index:3}
-.mascot{position:absolute;z-index:0;width:25%;left:30%;top:0;filter:drop-shadow(0 10px 14px rgba(90,50,10,.22));animation:bob 4.5s ease-in-out infinite}
+.card-biz{position:absolute;z-index:2;left:6%;right:4%;top:24%;background:#fff;border-radius:26px;padding:34px 36px 30px;box-shadow:0 34px 70px -34px rgba(90,50,10,.45);border:1px solid var(--line);transform:rotate(-2deg)}
+.card-biz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;border-radius:26px 0 0 26px;background:var(--orange)}
+.cb-logo{width:190px}
+.cb-office{margin-top:14px;font-size:15px;font-weight:700;color:var(--muted)}
+.cb-name{margin-top:6px;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.cb-name span{font-size:15px;font-weight:700;color:var(--orange-deep);margin-right:10px;vertical-align:middle}
+.cb-info{margin-top:18px;display:grid;gap:6px;padding-top:16px;border-top:1px dashed #e8d9c4;font-size:14.5px}
+.cb-info div{display:flex;gap:12px}
+.cb-info dt{width:62px;flex:none;color:var(--muted);font-weight:600}
+.cb-info dd{font-weight:700}
+.card-badge{position:absolute;z-index:3;right:0;top:6%;background:var(--ink-2);color:#fff;border-radius:18px;padding:14px 18px;font-size:13.5px;line-height:1.45;box-shadow:0 18px 36px -18px rgba(0,0,0,.5);transform:rotate(3deg)}
+.card-badge b{display:block;font-size:20px;color:var(--owl);margin-bottom:2px}
+.card-pin{position:absolute;z-index:3;left:12%;bottom:6%;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14.5px;box-shadow:0 14px 28px -18px rgba(60,40,20,.5)}
+.pin{width:12px;height:12px;border-radius:50% 50% 50% 0;background:var(--orange);transform:rotate(-45deg)}
+.mascot{position:absolute;z-index:1;width:30%;left:6%;top:-1%;filter:drop-shadow(0 10px 14px rgba(90,50,10,.22));animation:bob 4.5s ease-in-out infinite}
 .ic{position:absolute;z-index:4;width:62px;animation:float 6s ease-in-out infinite}
-.ic-1{left:4%;top:28%;animation-delay:-1s}
-.ic-2{right:0;top:8%;width:56px;animation-delay:-3s}
-.ic-3{left:46%;bottom:-2%;width:70px;animation-delay:-2s}
-.ic-4{right:-2%;bottom:30%;width:54px;animation-delay:-4s}
+.ic-1{left:40%;top:6%;width:54px;animation-delay:-1s}
+.ic-2{right:6%;bottom:12%;width:58px;animation-delay:-3s}
+.ic-3{left:-2%;top:64%;width:66px;animation-delay:-2s}
+.ic-4{right:30%;top:0;width:46px;animation-delay:-4s}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(6deg)}}
 
@@ -119,6 +128,15 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
 .ceo-cred b{flex:none;min-width:46px;text-align:center;font-size:13px;font-weight:800;color:#fff;background:var(--ink-2);border-radius:8px;padding:4px 8px}
 .ceo-cred li:last-child b{background:var(--orange)}
 .ceo-desc{margin-top:20px;color:var(--muted);font-size:16.5px}
+
+/* 매물 안내 */
+.listing-in{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.listing-card{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:30px 30px 32px}
+.lc-title{font-weight:800;font-size:18px}
+.listing-card ul{margin:16px 0 24px;display:grid;gap:10px}
+.listing-card li{display:flex;gap:10px;font-size:16px;font-weight:600;color:#3d3832}
+.listing-card li::before{content:"✓";color:var(--green);font-weight:800}
+.listing-card .btn{width:100%}
 
 /* 갤러리 */
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
@@ -214,8 +232,16 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
   .menu.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgba(0,0,0,.3)}
   .menu.open a{padding:16px 24px;border-top:1px solid var(--line)}
   .hero-in{grid-template-columns:1fr;min-height:0;padding-top:36px;padding-bottom:56px;gap:24px}
-  .hero-art{height:min(78vw,440px);order:-1}
-  .video-in,.safe-in,.loc-in,.ceo-in{grid-template-columns:1fr;gap:36px}
+  .hero-art{height:430px;order:-1}
+  .card-biz{padding:24px 22px 22px;left:2%;right:2%;top:26%}
+  .cb-logo{width:140px}
+  .cb-name{font-size:24px}
+  .card-badge{padding:10px 13px;font-size:12px}
+  .card-badge b{font-size:16px}
+  .card-pin{display:none}
+  .ic-3{display:none}
+  .card-biz{top:24%}
+  .video-in,.safe-in,.loc-in,.ceo-in,.listing-in{grid-template-columns:1fr;gap:36px}
   .ceo-photo{max-width:360px;width:100%}
   .facts-in{grid-template-columns:repeat(2,1fr)}
   .facts-in div:nth-child(3){border-left:0}
