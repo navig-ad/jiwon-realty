@@ -21,3 +21,9 @@
 - 젠스타메이트: 숫자 카운트업과 기준일 표기
 - 집토스: 주택 중개보수 계산기(경기도 상한요율, 시행규칙 별표1), 조건 고르기 상담 카드, 계약 점검표
 - 중개보수 요율이 바뀌면 assets/js/main.js 의 SALE·LEASE 표만 고친다.
+
+## v1.5 (12/17) 글 줄이기, 여백, 전화 전환, AI 티 제거
+- 참고 도구(별점 순): pbakaus/impeccable(감지기 63규칙, 검사 결과 24건 → 0건), Leonxlnx/taste-skill, anthropics/skills frontend-design, epoko77-ai/im-not-ai(한글 문구)
+- 영어 소제목(ABOUT 등)·한 단어 색 강조·기울인 카드·스크롤마다 나타나는 효과 제거, 흰 바탕과 주황 띠 한 곳
+- 전화: 첫 화면 큰 번호, 계산 결과·조건 고르기·점검표 끝에 전화 버튼, PC는 번호 안내 창(복사), PC 떠 있는 전화 버튼, 모바일 하단 바
+- 검사: `npx impeccable detect index.html assets/css/style.css`
