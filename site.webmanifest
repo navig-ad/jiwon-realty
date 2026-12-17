@@ -1,6 +1,6 @@
 {
-  "name": "지원공인중개사사무소 · 새집지원",
-  "short_name": "새집지원",
+  "name": "지원공인중개사사무소",
+  "short_name": "지원공인중개사",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
