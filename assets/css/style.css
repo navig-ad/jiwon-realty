@@ -422,3 +422,13 @@ br.m{display:none}
 @media (max-width:560px){br.m{display:inline}}
 .ch,.hero-text h1,.close-num{white-space:nowrap}
 @media (max-width:400px){.close-num{font-size:clamp(28px,10.2vw,40px)}}
+
+/* v2.2 휴대폰·문자 */
+.close-sub{margin-top:14px;font-size:18px;font-weight:600;color:var(--text);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.close-sub a{font-weight:800;color:var(--ink);border-bottom:2px solid var(--line);padding-bottom:1px;position:relative}
+.close-sub a::after{content:"";position:absolute;inset:-12px -6px}
+.close-sub span{color:var(--muted)}
+.pk-sms{margin-top:8px;gap:8px}
+.pk-sms small{font-weight:600;color:var(--muted);font-size:14px}
+.cd-mob{margin-top:4px;font-size:17px;font-weight:700;color:var(--text);text-align:center}
+.cd-num{white-space:nowrap;font-size:clamp(30px,8.6vw,44px)}
