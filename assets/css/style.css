@@ -1,7 +1,7 @@
 /* 지원공인중개사사무소 | NAVIG | v1.5
    흰 바탕, 지원이 주황은 버튼과 띠 한 곳에만. 문장은 짧게, 여백은 넉넉하게. */
 :root{
-  --orange:#F4B63F;      /* 볕: 전화 버튼 전용 */
+  --orange:#F7B500;      /* 간판 노랑: 전화 버튼 전용 */
   --green:#794515;       /* 지원이 밤색: 메인 */
   --forest:#4A2A0E;      /* 진갈색: 어두운 면 */
   --orange-ink:#794515;  /* 흰 바탕 위 강조 글자 = 지원이 밤색 */
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit}
 .btn-sm{min-height:44px;padding:0 18px;font-size:16px}
 .btn-block{width:100%}
 .btn-call{background:var(--orange);color:var(--ink)}
-.btn-call:hover{background:#F7C45F;box-shadow:0 6px 16px -8px rgba(121,69,21,.45)}
+.btn-call:hover{background:#FFC629;box-shadow:0 6px 16px -8px rgba(121,69,21,.45)}
 .btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .text-link{display:inline-block;margin-top:18px;font-weight:700;color:var(--orange-ink);border-bottom:2px solid currentColor;padding-bottom:1px;transition:color .15s}
 .text-link:hover{color:var(--ink)}
@@ -234,7 +234,7 @@ h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.4}
 .float-call{position:fixed;right:24px;bottom:24px;z-index:55;display:flex;align-items:center;gap:8px;height:56px;padding:0 22px;border-radius:14px;background:var(--orange);color:var(--ink);font-weight:800;font-size:17px;box-shadow:0 12px 28px -12px rgba(28,25,23,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
 .float-call svg{width:18px;height:18px;fill:currentColor}
 .float-call.show{opacity:1;transform:none;pointer-events:auto}
-.float-call:hover{background:#F7C45F}
+.float-call:hover{background:#FFC629}
 
 /* PC 전화 안내 창 */
 .call-dlg{margin:auto;border:0;border-radius:20px;padding:36px 36px 28px;width:min(420px,calc(100% - 32px));text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
