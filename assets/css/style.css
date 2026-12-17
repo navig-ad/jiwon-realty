@@ -347,3 +347,5 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
   .calc{padding:22px 18px}
 }
 .facts strong .cnt{font-size:inherit;opacity:1;font-variant-numeric:tabular-nums}
+img.mark{border-radius:28%;box-shadow:0 0 0 1px rgba(239,138,43,.25)}
+.brand img.mark{width:44px;height:44px}
