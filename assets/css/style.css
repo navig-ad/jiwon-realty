@@ -39,7 +39,10 @@ ul,ol{list-style:none}
 .nav.scrolled{border-color:var(--line);box-shadow:0 4px 18px -12px rgba(0,0,0,.25)}
 .nav-in{display:flex;align-items:center;gap:28px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand img{width:128px}
+.brand .mark{width:40px;height:40px;flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand-txt small{font-size:12px;font-weight:600;color:var(--muted);margin-top:3px}
 .brand-sub{font-size:13px;font-weight:700;color:var(--muted);padding-left:10px;border-left:1px solid var(--line);line-height:1.2}
 .menu{display:flex;gap:26px;font-weight:600;font-size:15px;color:#3d3832}
 .menu a:hover{color:var(--orange-deep)}
@@ -67,8 +70,9 @@ ul,ol{list-style:none}
 .card-biz{position:absolute;z-index:2;left:6%;right:4%;top:24%;background:#fff;border-radius:26px;padding:34px 36px 30px;box-shadow:0 34px 70px -34px rgba(90,50,10,.45);border:1px solid var(--line);transform:rotate(-2deg)}
 .card-biz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;border-radius:26px 0 0 26px;background:var(--orange)}
 .cb-logo{width:190px}
-.cb-office{margin-top:14px;font-size:15px;font-weight:700;color:var(--muted)}
-.cb-name{margin-top:6px;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.cb-office{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.cb-office .mark{width:38px;height:38px;flex:none}
+.cb-name{margin-top:14px;font-size:30px;font-weight:800;letter-spacing:-.02em}
 .cb-name span{font-size:15px;font-weight:700;color:var(--orange-deep);margin-right:10px;vertical-align:middle}
 .cb-info{margin-top:18px;display:grid;gap:6px;padding-top:16px;border-top:1px dashed #e8d9c4;font-size:14.5px}
 .cb-info div{display:flex;gap:12px}
@@ -203,7 +207,8 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
 
 /* 하단 */
 .foot{background:#141210;color:rgba(255,255,255,.72);padding:56px 0 64px;font-size:14px}
-.foot-logo{width:150px;margin-bottom:26px}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:26px;font-size:20px;color:#fff;letter-spacing:-.02em}
+.foot-brand .mark{width:36px;height:36px}
 .biz{display:grid;grid-template-columns:repeat(3,auto);gap:10px 34px;justify-content:start}
 .biz div{display:flex;gap:10px}
 .biz dt{color:rgba(255,255,255,.45)}
@@ -234,7 +239,6 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
   .hero-in{grid-template-columns:1fr;min-height:0;padding-top:36px;padding-bottom:56px;gap:24px}
   .hero-art{height:430px;order:-1}
   .card-biz{padding:24px 22px 22px;left:2%;right:2%;top:26%}
-  .cb-logo{width:140px}
   .cb-name{font-size:24px}
   .card-badge{padding:10px 13px;font-size:12px}
   .card-badge b{font-size:16px}
@@ -259,7 +263,10 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
   .wrap{padding:0 18px}
   .sec{padding:76px 0}
   .pc{display:none}
-  .brand img{width:112px}
+  .brand-txt b{font-size:17px}
+  .brand-txt small{font-size:11px}
+  .hero h1 em{white-space:normal}
+  .cb-office{font-size:18px}
   .why-grid,.svc-grid,.steps{grid-template-columns:1fr}
   .hero-cta .btn{width:100%}
   .info div{grid-template-columns:78px 1fr}
