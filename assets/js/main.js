@@ -43,6 +43,15 @@ document.documentElement.classList.add('js');
     });
   }
 
+
+  // 문자 보내기: 휴대폰으로, 고른 조건을 본문에 담음 (아이폰은 &body=, 안드로이드는 ?body=)
+  var MOB='01071443363',ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+  function smsHref(body){return 'sms:'+MOB+(body?(ios?'&':'?')+'body='+encodeURIComponent(body):'')}
+  $$('.sms-link').forEach(function(a){a.addEventListener('click',function(e){
+    if(fine.matches&&dlg&&dlg.showModal){e.preventDefault();$('#cd-msg').textContent='문자는 휴대폰 010-7144-3363으로 보내 주세요.';dlg.showModal();return}
+    var t=$('.pk-out')&&!$('.pk-out').classList.contains('empty')?$('.pk-out').textContent.replace(/"/g,''):'';
+    a.href=smsHref(t?'[홈페이지 문의] '+t:'[홈페이지 문의] ')})});
+
   // 조건 고르기
   var pk=$('.picker');
   if(pk){var out=$('.pk-out',pk),cta=$('.pk-cta',pk),sel={};
