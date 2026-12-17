@@ -7,7 +7,7 @@
 ## 구조
 - `index.html` 모든 문구. 섹션마다 `<!-- ===== -->` 주석으로 구분
 - `assets/css/style.css` 디자인. 색은 맨 위 `:root` 변수만 수정
-- `assets/brand/ 로고 마크·부엉이·아이콘·대표 사진·공유 이미지(og.jpg)
+- `assets/brand/` 지원이 심볼마크(jiwoni-mark.png)·부엉이·아이콘·대표 사진·공유 이미지(og.jpg)
 - - `_src/` 원본·작업 시트 (배포 제외)
 
 ## 수정 규칙 (나빅 내부)
