@@ -1,4 +1,5 @@
-/* 지원공인중개사사무소 | NAVIG | v1.5 */
+/* 지원공인중개사사무소 | NAVIG | v2.1 */
+document.documentElement.classList.add('js');
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var TEL='031-417-2121';
@@ -65,6 +66,7 @@
       if(deal==='rent'){var d=num('c-dep'),m=num('c-mon');amt=d+m*100;how='보증금 + 월세 × 100';if(amt<5000){amt=d+m*70;how='보증금 + 월세 × 70'}if(!m&&!d)amt=0}
       else amt=num('c-amt');
       var fee=$('#c-fee'),det=$('#c-detail');
+      fee.parentNode.classList.toggle('zero',!amt);
       if(!amt){fee.textContent='0';det.textContent='금액을 넣으면 바로 계산됩니다.';callBtn.hidden=true;return}
       var row=(deal==='sale'?SALE:LEASE).find(function(r){return amt<r[0]});
       var won=amt*10000*row[1],cap=row[2]*10000,capped=cap&&won>cap;if(capped)won=cap;
@@ -74,7 +76,9 @@
     $$('.calc-tabs button',calc).forEach(function(b){b.addEventListener('click',function(){deal=b.dataset.deal;
       $$('.calc-tabs button',calc).forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
       $('[data-for=amt]',calc).hidden=deal==='rent';$('[data-for=dep]',calc).hidden=deal!=='rent';$('[data-for=mon]',calc).hidden=deal!=='rent';
+      $('.calc-quick',calc).hidden=deal==='rent';
       $('[data-for=amt] .calc-l',calc).textContent=deal==='jeonse'?'전세 보증금':'거래금액';run()})});
+    $$('.calc-quick button',calc).forEach(function(b){b.addEventListener('click',function(){var i=$('#c-amt');i.value=(+b.dataset.v).toLocaleString();run()})});
     $$('input',calc).forEach(function(i){i.addEventListener('input',function(){var raw=i.value.replace(/[^0-9]/g,'');i.value=raw?(+raw).toLocaleString():'';run()})});
   }
 
@@ -82,6 +86,38 @@
   var ck=$$('.checks input');
   if(ck.length){ck.forEach(function(c){c.addEventListener('change',function(){var n=ck.filter(function(x){return x.checked}).length;
     $('#ck-n').textContent=n;$('#ck-bar').style.width=(n/ck.length*100)+'%';$('#ck-done').hidden=n!==ck.length})})}
+
+
+  // 몇 년째: 2007년 개업 기준, 해가 바뀌면 자동으로 늘어남
+  var years=new Date().getFullYear()-2007+1;
+  $$('[data-years]').forEach(function(e){e.textContent=years;if(e.hasAttribute('data-count'))e.setAttribute('data-count',years)});
+
+  // 자랑거리: 화면에 들어오면 그림이 움직이고 숫자가 올라감
+  var proud=$('.proud'),reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function count(el){var to=+el.getAttribute('data-count'),t0=null,d=1100;if(reduce){el.textContent=to;return}
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  if(proud){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){proud.classList.add('play');$$('[data-count]',proud).forEach(count);io.disconnect()}})},{threshold:.3});io.observe(proud)}else proud.classList.add('play')}
+
+
+  // 글자 움직임: 제목은 단어별, 사무소 이름과 마무리 번호는 글자별
+  function split(el,byChar){var i=0;el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+    (function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){var parts=byChar?c.textContent.split(''):c.textContent.split(/(\s+)/),fr=document.createDocumentFragment();
+        parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(p));return}
+          var w=document.createElement('span'),wi=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');wi.className='wi';wi.style.setProperty('--i',i++);wi.textContent=p;w.appendChild(wi);fr.appendChild(w)});
+        n.replaceChild(fr,c)}else if(c.nodeType===1&&!c.matches('svg'))walk(c)})})(el);
+    if(byChar)el.classList.add('ch')}
+  if(!reduce){
+    var h1=$('.hero-text h1');if(h1){split(h1,true);requestAnimationFrame(function(){requestAnimationFrame(function(){h1.classList.add('in')})})}
+    var heads=$$('main h2'),num=$('.close-num');heads.forEach(function(h){split(h,false)});if(num)split(num,true);
+    var targets=heads.concat(num?[num]:[]);
+    if('IntersectionObserver' in window){var tio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');tio.unobserve(en.target)}})},{threshold:.35,rootMargin:'0px 0px -8% 0px'});targets.forEach(function(t){tio.observe(t)})}
+    else targets.forEach(function(t){t.classList.add('in')});
+  } else $$('main h2').forEach(function(h){h.classList.add('in')});
+
+  // 모바일: 입력 중에는 하단 전화 바를 내려서 키보드와 겹치지 않게
+  document.addEventListener('focusin',function(e){if(e.target.matches('input[type=text]'))document.body.classList.add('typing')});
+  document.addEventListener('focusout',function(){document.body.classList.remove('typing')});
 
   var y=$('#yr');if(y)y.textContent=new Date().getFullYear();
 })();
