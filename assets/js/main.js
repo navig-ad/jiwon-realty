@@ -130,3 +130,30 @@ document.documentElement.classList.add('js');
 
   var y=$('#yr');if(y)y.textContent=new Date().getFullYear();
 })();
+
+/* v2.5 인터랙션: PC(마우스)에서만 불러옴. 휴대폰은 추가 데이터 0 */
+(function(){
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches,
+      still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // 카드 빛 따라오기
+  var cards=[].slice.call(document.querySelectorAll('.pr,.card-biz,.calc,.picker'));
+  cards.forEach(function(c){c.classList.add('spot');
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+  if(!fine||still)return;
+  function load(src,cb){var s=document.createElement('script');s.src=src;s.async=true;s.onload=cb;document.head.appendChild(s)}
+  var idle=window.requestIdleCallback||function(f){setTimeout(f,300)};
+  idle(function(){
+    // Lenis: 부드러운 스크롤 (darkroomengineering/lenis, MIT)
+    load('assets/js/lenis.min.js?v=1.3.31',function(){
+      if(!window.Lenis)return;
+      var lenis=new Lenis({lerp:.11,wheelMultiplier:1,anchors:{offset:-88}});
+      function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+    });
+    // vanilla-tilt: 카드 입체감 (micku7zu/vanilla-tilt.js, MIT)
+    load('assets/js/vanilla-tilt.min.js?v=1.8.1',function(){
+      if(!window.VanillaTilt)return;
+      VanillaTilt.init(document.querySelectorAll('.pr'),{max:7,speed:600,perspective:900,scale:1.02,glare:true,'max-glare':.18});
+      VanillaTilt.init(document.querySelectorAll('.card-biz'),{max:4,speed:800,perspective:1200,glare:true,'max-glare':.12});
+    });
+  });
+})();
