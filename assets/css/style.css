@@ -301,8 +301,8 @@ h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.4}
 }
 
 /* v2.0 브랜드: 상록 */
-.brand img.logo{height:38px;width:auto}
-@media (max-width:560px){.brand img.logo{height:30px}}
+.brand img.logo{height:44px;width:auto}
+@media (max-width:560px){.brand img.logo{height:34px}}
 .foot-brand img.logo{height:44px;width:auto}
 .cb-office img.sym{width:40px;height:40px}
 
