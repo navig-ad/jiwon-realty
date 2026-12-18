@@ -451,3 +451,52 @@ br.m{display:none}
   .ceo-photo img{object-position:50% 20%}
   .m-br{display:inline}
 }
+
+/* ===== v2.5 고급 아이콘(Phosphor Icons duotone, MIT) + 인터랙션 ===== */
+.ico{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;color:var(--green);
+  background:linear-gradient(150deg,#fff 0%,#FBF3EA 100%);
+  box-shadow:inset 0 0 0 1px rgba(121,69,21,.12),inset 0 1px 0 #fff,0 10px 22px -14px rgba(121,69,21,.55);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.ico svg{width:34px;height:34px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ico .duo{fill:#F7B500;opacity:1}
+.svc-list li:hover .ico,.steps li:hover .ico{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(121,69,21,.18),inset 0 1px 0 #fff,0 18px 30px -16px rgba(121,69,21,.6)}
+.svc-list li:hover .ico svg,.steps li:hover .ico svg{transform:rotate(-8deg) scale(1.06)}
+/* 단계: 번호 배지 + 아이콘 */
+.steps li{padding-top:0}
+.steps li .ico{margin:0 0 18px 56px;width:56px;height:56px;border-radius:16px}
+.steps li .ico svg{width:30px;height:30px}
+.steps li::before{top:27px;left:122px}
+.steps b{top:6px}
+@media (max-width:560px){
+  .steps li{padding-left:0;display:grid;grid-template-columns:44px 52px 1fr;column-gap:14px;align-items:center}
+  .steps b{position:static}
+  .steps li .ico{margin:0;width:52px;height:52px;grid-row:1/3;grid-column:2}
+  .steps li h3{grid-column:3}.steps li p{grid-column:3;margin-top:0}
+  .steps li b{grid-row:1/3}
+}
+/* 카드 위를 따라오는 은은한 빛 (PC) */
+.spot{position:relative;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(247,181,0,.16),transparent 60%)}
+.spot:hover::after{opacity:1}
+/* 스크롤 진행 막대 (CSS만, 지원 브라우저에서만) */
+@supports (animation-timeline:scroll()){
+  .progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:120;background:linear-gradient(90deg,#F7B500,#B9773A);transform-origin:0 50%;transform:scaleX(0);
+    animation:prog linear both;animation-timeline:scroll(root)}
+  @keyframes prog{to{transform:scaleX(1)}}
+}
+/* 전화 버튼: 빛이 한 번 훑고 지나감 */
+.btn-call,.tel-big{position:relative;overflow:hidden}
+.btn-call::after,.tel-big::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
+@media (hover:hover){.btn-call:hover::after,.tel-big:hover::after{animation:sheen .8s ease}}
+@keyframes sheen{to{left:130%}}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){.ico,.ico svg,.spot::after{transition:none}.progress{display:none}.btn-call::after,.tel-big::after{display:none}}
+/* 단계 아이콘은 틀 없이 번호 옆에 */
+.steps li .ico{background:none;box-shadow:none;border-radius:0;width:44px;height:44px;margin:0 0 18px 56px}
+.steps li .ico svg{width:36px;height:36px}
+.steps li:hover .ico{transform:none;box-shadow:none}
+.steps li::before{top:21px;left:112px}
+.steps b{top:0}
+@media (max-width:560px){.steps li{grid-template-columns:44px 40px 1fr}.steps li .ico{margin:0;width:40px;height:40px}}
