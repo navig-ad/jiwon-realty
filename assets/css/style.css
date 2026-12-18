@@ -432,3 +432,22 @@ br.m{display:none}
 .pk-sms small{font-weight:600;color:var(--muted);font-size:14px}
 .cd-mob{margin-top:4px;font-size:17px;font-weight:700;color:var(--text);text-align:center}
 .cd-num{white-space:nowrap;font-size:clamp(30px,8.6vw,44px)}
+/* v2.4 휴대폰: 자랑 카드는 한 줄에 하나, 그림 왼쪽·글 오른쪽 (설명 두 줄이 끊기지 않게) */
+@media (max-width:560px){
+  .proud-list{grid-template-columns:1fr;gap:12px}
+  .pr{display:grid;grid-template-columns:64px 1fr;column-gap:16px;align-items:center;padding:18px 18px 18px 16px}
+  .pr .ani{grid-row:1/3;width:64px;height:64px;margin:0}
+  .pr strong{font-size:22px;align-self:end}
+  .pr>span{margin-top:4px;font-size:15px;align-self:start}
+}
+/* v2.4 대표 사진: 흰 배경, 크기 줄임 */
+.ceo-in{grid-template-columns:minmax(0,340px) 1fr;gap:72px}
+.ceo-photo{background:#fff;border-radius:20px}
+.ceo-photo img{object-position:50% 20%}
+.m-br{display:none}
+@media (max-width:960px){.ceo-in{grid-template-columns:1fr;gap:36px}.ceo-photo{max-width:300px}}
+@media (max-width:560px){
+  .ceo-photo{max-width:220px;aspect-ratio:4/5}
+  .ceo-photo img{object-position:50% 20%}
+  .m-br{display:inline}
+}
