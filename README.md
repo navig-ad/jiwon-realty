@@ -45,3 +45,9 @@
 ## v2.4 (2026-12-18)
 - 쉼표로 이어지는 소개 문구는 쉼표 뒤에서 줄바꿈 (예: 한국공인중개사협회 정회원, / 안산시 상록구지회 부지회장). 휴대폰 자랑 카드는 한 줄에 하나(그림 왼쪽).
 - 대표 사진 배경을 흰색으로 바꾸고(원본 _src/ceo_gpt_v4_navy.png, 결과 _src/ceo_v5_white.png) 크기를 줄임: PC 최대 340px, 휴대폰 220px.
+
+## v2.5 (2026-12-18)
+- 아이콘: Phosphor Icons duotone(MIT, github.com/phosphor-icons) 인라인 SVG, 갈색 선 + 간판 노랑 면. 상담 분야 4개, 진행 단계 4개.
+- 인터랙션: Lenis 1.3.31(MIT, darkroomengineering/lenis) 부드러운 스크롤, vanilla-tilt 1.8.1(MIT, micku7zu/vanilla-tilt.js) 자랑 카드·명함 입체 기울기. 둘 다 assets/js에 자체 보관, PC(마우스)에서만 한가할 때 불러옴. 휴대폰 추가 전송 0.
+- 카드 위 마우스 따라오는 빛, 스크롤 진행 막대(CSS만), 전화 버튼 빛 훑기. 움직임 줄이기 설정 존중.
+- 외부 유료 서비스·API 없음.
