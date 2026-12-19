@@ -50,7 +50,7 @@ document.documentElement.classList.add('js');
   $$('.sms-link').forEach(function(a){a.addEventListener('click',function(e){
     if(fine.matches&&dlg&&dlg.showModal){e.preventDefault();$('#cd-msg').textContent='문자는 휴대폰 010-7144-3363으로 보내 주세요.';dlg.showModal();return}
     var t=$('.pk-out')&&!$('.pk-out').classList.contains('empty')?$('.pk-out').textContent.replace(/"/g,''):'';
-    a.href=smsHref(t?'[홈페이지 문의] '+t:'[홈페이지 문의] ')})});
+    var END='궁금한 매물이 있으면 전화주세요.';a.href=smsHref('[홈페이지 문의] '+(t?t.replace(/ 조건으로 상담 원해요$/,' 조건')+'\n':'')+END)})});
 
   // 조건 고르기
   var pk=$('.picker');
