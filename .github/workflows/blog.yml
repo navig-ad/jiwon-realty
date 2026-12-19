@@ -1,0 +1,19 @@
+name: 블로그 글 가져오기
+on:
+  schedule:
+    - cron: '0 0 * * *'   # 매일 오전 9시(한국)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/blog_feed.py
+      - run: |
+          git config user.name "jiwon-bot"
+          git config user.email "admin@navigcorp.com"
+          git add assets/blog
+          git diff --cached --quiet || (git commit -m "블로그 글 갱신" && git push)
