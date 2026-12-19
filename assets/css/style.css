@@ -541,3 +541,9 @@ html.lenis,html.lenis body{height:auto}
 .menu a{white-space:nowrap}
 @media (min-width:901px) and (max-width:1280px){.menu{gap:18px}}
 .bp-img{aspect-ratio:1/1}
+/* v2.9 입체 로고(그림자 포함) 크기 보정 */
+.brand img.wm{height:42px}
+.cb-office img.wm{height:34px}
+.foot-brand img.wm{height:48px}
+@media (max-width:560px){.brand img.wm{height:31px}.foot-brand img.wm{height:38px}.cb-office img.wm{height:28px}}
+@media (max-width:359px){.brand img.wm{height:26px}.foot-brand img.wm{height:32px}}
