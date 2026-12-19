@@ -40,7 +40,7 @@ button{font:inherit;color:inherit}
 .text-link:hover{color:var(--ink)}
 
 /* 상단 메뉴 */
-.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-bottom-color:var(--line)}
 .nav-in{display:flex;align-items:center;gap:28px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
@@ -500,3 +500,6 @@ html.lenis,html.lenis body{height:auto}
 .steps li::before{top:21px;left:112px}
 .steps b{top:0}
 @media (max-width:560px){.steps li{grid-template-columns:44px 40px 1fr}.steps li .ico{margin:0;width:40px;height:40px}}
+
+/* v2.6 속도: 화면 밖 반복 애니메이션 멈춤 */
+.proud.off *{animation-play-state:paused!important}
