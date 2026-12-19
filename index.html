@@ -24,7 +24,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=17">
+<link rel="stylesheet" href="assets/css/style.css?v=28">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,13 +56,14 @@
 <!-- 상단 메뉴 -->
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="지원공인중개사사무소 처음으로"><img class="wm" src="assets/brand/wordmark.webp" alt="새집지원" width="352" height="120"><span class="brand-name">지원공인중개사사무소</span></a>
+    <a class="brand" href="#top" aria-label="지원공인중개사사무소 처음으로"><img class="wm" src="assets/brand/logo-jiwon.webp" alt="지원공인중개사사무소" width="1024" height="120"></a>
     <nav class="menu" id="menu" aria-label="주요 메뉴">
       <a href="#ceo">대표 소개</a>
       <a href="#listing">매물 안내</a>
       <a href="#service">상담 분야</a>
       <a href="#fee">중개보수</a>
       <a href="#safe">계약 점검</a>
+      <a href="#blog">블로그</a>
       <a href="#location">오시는 길</a>
     </nav>
     <a class="btn btn-call btn-sm nav-call" href="tel:0314172121" data-call><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>031-417-2121</a>
@@ -90,7 +91,7 @@
         <span class="bubble" role="status"></span>
       </button>
       <div class="card-biz" aria-label="사무소 명함">
-        <p class="cb-office"><img class="wm" src="assets/brand/wordmark.webp" alt="" width="352" height="120"><span>지원공인중개사사무소</span></p>
+        <p class="cb-office"><img class="wm" src="assets/brand/logo-jiwon.webp" alt="지원공인중개사사무소" width="1024" height="120"></p>
         <p class="cb-name"><span>대표 공인중개사</span>김함중</p>
         <dl class="cb-info">
           <div><dt>등록번호</dt><dd>가3690-공1263</dd></div>
@@ -283,6 +284,16 @@
   </div>
 </section>
 
+<!-- 블로그 정보 글 (매물 글은 싣지 않음, GitHub Actions가 매일 posts.json 갱신) -->
+<section class="sec sec-blog" id="blog">
+  <div class="wrap">
+    <h2>계약 전에 읽어 보세요</h2>
+    <p class="sec-lead">블로그에 올린 부동산 상식 글입니다.<br> 매물 정보는 싣지 않고, 전화로만 안내합니다.</p>
+    <ul class="blog-list" id="blog-list"><li><a class="bp" href="https://blog.naver.com/jiwonrea/224521560649" target="_blank" rel="noopener"><span class="bp-img"><img src="assets/blog/224521560649.jpg" alt="" loading="lazy" width="400" height="400"></span><span class="bp-txt"><span class="bp-meta">안산 토지·매매 · 2026.12.19</span><b>안산 집·땅 팔고 싶을 때, 매도 상담은 이렇게 진행돼요 | 시세 확인부터 잔금까지</b><span class="bp-sum">&quot;집을 내놓고 싶은데 어디서부터 해야 할지 모르겠어요.&quot; &quot;땅이 있는데 지금 팔면 얼마나 받을 수 있을까요?&quot; 요즘 가장 많이 받는 전화예요. 안산에서 집이나 땅…</span></span></a></li><li><a class="bp" href="https://blog.naver.com/jiwonrea/224521559346" target="_blank" rel="noopener"><span class="bp-img"><img src="assets/blog/224521559346.jpg" alt="" loading="lazy" width="400" height="400"></span><span class="bp-txt"><span class="bp-meta">안산 토지·매매 · 2026.12.18</span><b>안산 토지 매매 전 꼭 확인할 7가지 | 상록구·단원구 땅 살 때 체크리스트</b><span class="bp-sum">요즘 안산 근교 땅을 알아보시는 분들 전화가 부쩍 늘었어요. 토지는 아파트와 달라요. 같은 평수, 같은 가격이라도 그 땅에 무엇을 지을 수 있느냐에 따라 가치가 …</span></span></a></li><li><a class="bp" href="https://blog.naver.com/jiwonrea/223844467061" target="_blank" rel="noopener"><span class="bp-img"><img class="ph" src="assets/brand/jiwoni-key.webp" alt="" loading="lazy"></span><span class="bp-txt"><span class="bp-meta">부동산소식 · 2025.04.24</span><b>안산 반달섬 생활형 숙박시설 생숙의 섬이 된 이유는?</b><span class="bp-sum">한때 대한민국의 두바이로 불리던 안산 반달섬. 시화호 위에 인공으로 조성된 이 섬은 리조트, 호텔, 마리나 등 해양복합단지로 개발될 예정이었습니다. 그러나 지금은…</span></span></a></li></ul>
+    <a class="btn btn-line blog-more" href="https://blog.naver.com/jiwonrea" target="_blank" rel="noopener">블로그 글 더 보기</a>
+  </div>
+</section>
+
 <!-- 오시는 길 -->
 <section class="sec" id="location">
   <div class="wrap loc-in">
@@ -320,7 +331,7 @@
 <!-- 하단 정보 (공인중개사법 시행령 제17조의2 표시 사항) -->
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="foot-brand"><img class="wm" src="assets/brand/wordmark-white.webp" alt="새집지원" width="381" height="120" loading="lazy"><span>지원공인중개사사무소</span></p>
+    <p class="foot-brand"><img class="wm" src="assets/brand/logo-jiwon.webp" alt="지원공인중개사사무소" width="1024" height="120" loading="lazy"></p>
     <dl class="biz">
       <div><dt>상호</dt><dd>지원공인중개사사무소</dd></div>
       <div><dt>개업공인중개사(대표)</dt><dd>김함중</dd></div>
@@ -358,6 +369,6 @@
   <a href="https://map.naver.com/p/entry/place/1872176353" target="_blank" rel="noopener" class="cb-map">길찾기</a>
 </div>
 
-<script src="assets/js/main.js?v=8" defer></script>
+<script src="assets/js/main.js?v=9" defer></script>
 </body>
 </html>
