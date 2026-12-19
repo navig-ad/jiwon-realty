@@ -19,7 +19,7 @@ document.documentElement.classList.add('js');
     var past=hero.getBoundingClientRect().bottom<0,atClose=closeSec.getBoundingClientRect().top<window.innerHeight*.8;
     fc.classList.toggle('show',past&&!atClose);
   }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var sTick=false;window.addEventListener('scroll',function(){if(!sTick){sTick=true;requestAnimationFrame(function(){sTick=false;onScroll()})}},{passive:true});onScroll();
 
   // 지원이: 누르면 한마디, 전화 버튼에 손을 올리면 깡충
   var jw=$('.jiwoni'),bubble=$('.bubble');
@@ -138,17 +138,11 @@ document.documentElement.classList.add('js');
   // 카드 빛 따라오기
   var cards=[].slice.call(document.querySelectorAll('.pr,.card-biz,.calc,.picker'));
   cards.forEach(function(c){c.classList.add('spot');
-    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+    var pend=null;c.addEventListener('pointermove',function(e){if(!pend)requestAnimationFrame(function(){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(pend.x-r.left)+'px');c.style.setProperty('--my',(pend.y-r.top)+'px');pend=null});pend={x:e.clientX,y:e.clientY}})});
   if(!fine||still)return;
   function load(src,cb){var s=document.createElement('script');s.src=src;s.async=true;s.onload=cb;document.head.appendChild(s)}
   var idle=window.requestIdleCallback||function(f){setTimeout(f,300)};
   idle(function(){
-    // Lenis: 부드러운 스크롤 (darkroomengineering/lenis, MIT)
-    load('assets/js/lenis.min.js?v=1.3.31',function(){
-      if(!window.Lenis)return;
-      var lenis=new Lenis({lerp:.11,wheelMultiplier:1,anchors:{offset:-88}});
-      function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
-    });
     // vanilla-tilt: 카드 입체감 (micku7zu/vanilla-tilt.js, MIT)
     load('assets/js/vanilla-tilt.min.js?v=1.8.1',function(){
       if(!window.VanillaTilt)return;
@@ -157,3 +151,6 @@ document.documentElement.classList.add('js');
     });
   });
 })();
+
+(function(){var p=document.querySelector('.proud');if(!p||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(en){p.classList.toggle('off',!en.isIntersecting)})},{rootMargin:'100px'}).observe(p)})();
