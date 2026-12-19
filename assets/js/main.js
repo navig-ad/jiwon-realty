@@ -154,3 +154,19 @@ document.documentElement.classList.add('js');
 
 (function(){var p=document.querySelector('.proud');if(!p||!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(es){es.forEach(function(en){p.classList.toggle('off',!en.isIntersecting)})},{rootMargin:'100px'}).observe(p)})();
+
+/* v2.8 블로그 정보 글: posts.json(매일 자동 갱신)으로 목록 새로 그림. 실패하면 HTML에 박힌 목록 그대로 */
+(function(){
+  var ul=document.getElementById('blog-list'); if(!ul||!window.fetch) return;
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var load=function(){
+    fetch('assets/blog/posts.json?d='+new Date().toISOString().slice(0,10)).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.posts||!j.posts.length) return;
+      ul.innerHTML=j.posts.map(function(p){
+        var img=p.thumb?'<img src="'+esc(p.thumb)+'" alt="" loading="lazy" width="400" height="400">':'<img class="ph" src="assets/brand/jiwoni-key.webp" alt="" loading="lazy">';
+        return '<li><a class="bp" href="'+esc(p.url)+'" target="_blank" rel="noopener"><span class="bp-img">'+img+'</span><span class="bp-txt"><span class="bp-meta">'+esc(p.category)+' · '+esc(p.date)+'</span><b>'+esc(p.title)+'</b><span class="bp-sum">'+esc(p.summary)+'</span></span></a></li>';
+      }).join('');
+    }).catch(function(){});
+  };
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:'400px'});io.observe(ul);}else load();
+})();
