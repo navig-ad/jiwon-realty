@@ -26,10 +26,15 @@ for it in root.iter('item'):
     if m and not re.search(r'360_F_|shutterstock|istock|gettyimages|adobestock', m.group(1), re.I):
         fn = f'{no}.jpg'
         p = os.path.join(OUT, fn)
-        if not os.path.exists(p):
+        src = m.group(1).split('?')[0]
+        mp = os.path.join(OUT, 'thumb_src.json')
+        srcmap = json.load(open(mp)) if os.path.exists(mp) else {}
+        if not os.path.exists(p) or srcmap.get(no) != src:
             try:
                 data = get(m.group(1).split('?')[0] + '?type=w2')
                 open(p, 'wb').write(data)
+                srcmap[no] = src
+                json.dump(srcmap, open(mp, 'w'), indent=1)
             except Exception as e:
                 print('thumb fail', no, e)
         if os.path.exists(p):
