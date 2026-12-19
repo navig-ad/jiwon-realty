@@ -503,3 +503,16 @@ html.lenis,html.lenis body{height:auto}
 
 /* v2.6 속도: 화면 밖 반복 애니메이션 멈춤 */
 .proud.off *{animation-play-state:paused!important}
+/* v2.7 로고: 새집지원 타이포(워드마크) + 사무소명. 지원이는 마스코트로만 */
+.brand{gap:12px}
+.brand img.wm{height:40px;width:auto}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--ink);padding-left:12px;border-left:1px solid var(--line);line-height:1.1;white-space:nowrap}
+.cb-office img.wm{height:30px;width:auto}
+.foot-brand{display:flex;align-items:center;gap:14px}
+.foot-brand img.wm{height:44px;width:auto}
+.foot-brand span{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.03em;padding-left:14px;border-left:1px solid rgba(255,255,255,.3)}
+@media (max-width:560px){.brand{gap:9px}.brand img.wm{height:32px}.brand-name{font-size:15px;padding-left:9px}.cb-office img.wm{height:26px}}
+@media (max-width:359px){.brand-name{font-size:13.5px}}
+@media (max-width:560px){.foot-brand img.wm{height:34px}.foot-brand span{font-size:16px;padding-left:10px}.foot-brand{gap:10px}}
+@media (max-width:359px){.brand img.wm{height:28px}.brand{gap:7px}.brand-name{padding-left:7px}.foot-brand img.wm{height:28px}.foot-brand span{font-size:14px}.tel-big b,.tel-big strong{font-size:30px}}
+.tb-num{white-space:nowrap}@media (max-width:359px){.tb-num{font-size:30px}}
