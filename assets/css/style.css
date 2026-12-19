@@ -550,3 +550,9 @@ html.lenis,html.lenis body{height:auto}
 
 /* v3.0 명함: 로고 중복 대신 상호 글자 */
 .card-biz .cb-office{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+
+/* v3.1 지붕형 로고(가로세로 4.8:1) */
+.brand img.wm{height:54px}
+.foot-brand img.wm{height:60px}
+@media (max-width:560px){.brand img.wm{height:42px}.foot-brand img.wm{height:50px}}
+@media (max-width:359px){.brand img.wm{height:36px}.foot-brand img.wm{height:42px}}
